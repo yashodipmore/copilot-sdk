@@ -2152,7 +2152,7 @@ let session = client
 # }
 ```
 
-See [`examples/session_fs.rs`](examples/session_fs.rs) for a complete
+See [`examples/session_fs/main.rs`](examples/session_fs/main.rs) for a complete
 in-memory provider implementation.
 To let the `view` tool read images stored only in that provider, enable
 `SessionFsCapabilities::new().with_binary(true)` with
