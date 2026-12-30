@@ -83,7 +83,9 @@ def _record(cls: type[T]) -> type[T]:
 
 
 def from_str(x: Any) -> str:
-    assert isinstance(x, str)
+    # Union decoding relies on this check to reject a missing text field under -O.
+    if not isinstance(x, str):
+        raise AssertionError("Expected a string")
     return x
 
 
@@ -142,7 +144,7 @@ def from_union(fs: list[Callable[[Any], T]], x: Any) -> T:
             return f(x)
         except Exception:
             pass
-    assert False
+    raise AssertionError("No matching union variant")
 
 
 def _put_optional(result: dict, key: str, value: Any, encode: Callable[[Any], Any]) -> None:

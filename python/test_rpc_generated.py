@@ -207,6 +207,26 @@ def test_generated_timestamps_preserve_invalid_date_errors(decode, wire):
         decode(wire)
 
 
+def test_embedded_resources_round_trip_under_optimized_python():
+    code = """
+import json
+from copilot.rpc import ExternalToolTextResultForLlmContentResource
+from copilot.session_events import ToolExecutionCompleteContentResource
+
+for decoder in (ExternalToolTextResultForLlmContentResource, ToolExecutionCompleteContentResource):
+    for payload in ({"blob": "AQID", "mimeType": "application/octet-stream"}, {"text": ""}):
+        block = {"type": "resource", "resource": {"uri": "file:///example", **payload}}
+        decoded = decoder.from_dict(block)
+        if decoded.to_dict() != block:
+            raise ValueError(json.dumps(decoded.to_dict()))
+"""
+    subprocess.run(
+        [sys.executable, "-O", "-c", code],
+        env={**os.environ, "PYTHONPATH": os.pathsep.join(sys.path)},
+        check=True,
+    )
+
+
 def test_model_switch_confirmation_preserves_positional_long_context_limit():
     confirmation = ModelSwitchConfirmation(100, 200, "target", 300)
     wire = {
