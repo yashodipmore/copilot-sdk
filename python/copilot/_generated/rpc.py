@@ -146,7 +146,7 @@ def from_union(fs, x):
             return f(x)
         except Exception:
             pass
-    assert False
+    raise AssertionError("No matching union variant")
 
 
 def _put_optional(result: dict, key: str, value: Any, encode: Callable[[Any], Any]) -> None:
