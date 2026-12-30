@@ -1,0 +1,39 @@
+{
+  "firstPage": {
+    "prompts": [
+      {
+        "name": "rich",
+        "description": "Discuss a topic",
+        "arguments": [
+          { "name": "topic", "required": true },
+          { "name": "style", "required": false },
+          { "name": "language" }
+        ],
+        "_meta": { "category": "writing" },
+        "additionalProperties": { "tags": ["example"] }
+      }
+    ],
+    "nextCursor": "page/2=="
+  },
+  "secondPage": {
+    "prompts": [{ "name": "simple" }],
+    "_meta": { "complete": true }
+  },
+  "richPrompt": {
+    "description": "A prompt with mixed content",
+    "messages": [
+      {
+        "role": "user",
+        "content": { "type": "text", "text": "日本語", "_meta": { "locale": "ja" } }
+      },
+      {
+        "role": "assistant",
+        "content": { "type": "custom", "data": [false, null, { "count": 2 }] },
+        "_meta": { "source": "fixture" },
+        "additionalProperties": { "label": "" }
+      }
+    ],
+    "_meta": { "revision": 1 },
+    "additionalProperties": { "extensions": {} }
+  }
+}
